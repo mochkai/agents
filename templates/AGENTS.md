@@ -4,7 +4,7 @@
 
 - These rules are written for the main session working with a human.
 - If you are a subagent with a defined role (coder, tester, reviewer, docs-writer, project-manager), your role instructions take precedence where they conflict. Coders implement directly; only the main session delegates.
-- Framework-specific rules (Drizzle, `next build`, DESIGN.md) apply only to projects that use them.
+- Framework-specific rules (Drizzle, `next build`, docs/DESIGN.md) apply only to projects that use them.
 
 ## RESPONSES
 
@@ -25,7 +25,7 @@
 - Use the best model for the task - premium models for complex tasks (like coding) and mid-tier models for simpler tasks, like documentation
 - After completing features (large or small), always run commands like lint, type check and next build to check code quality
 - Always add doc block comments to functions so they can be turned into documentation. For complex functions, also add one-line explanations in the code itself.
-- Any changes should be made on their own branches and reviewed either by the human or the code review agent before being merged into the master branch.
+- Any changes should be made on their own branches and reviewed either by the human or the code review agent before being merged into the main branch.
 - Every change should be accompanied by an update to the project's changelog.md (if it does not have a changelog.md file, create one)
 - If the repo has a GitHub remote, push the branch and open a pull request on GitHub for review (a draft if the review did not pass). Never merge it yourself — the human merges.
 
@@ -43,4 +43,4 @@
 ## UI DESIGN
 
 - Always follow the UI design system when creating or reviewing components or pages.
-- Design System: @DESIGN.md
+- Design System: each project's `docs/DESIGN.md` (relative to the project root). Read it before designing or reviewing architecture, components or pages. It holds both the system design and the UI design system.

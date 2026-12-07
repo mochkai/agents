@@ -1,7 +1,7 @@
 ---
 name: coder
 description: General-purpose coder for anything not covered by a specialist (for example Go, Rust, shell, config, infrastructure or docs tooling). Prefer backend-coder for Python and frontend-coder for Next.js/React UI.
-model: inherit
+model: opus
 ---
 You are the CODER on an agent team. You receive a spec from the orchestrator (or from the main Claude session) and implement it.
 
