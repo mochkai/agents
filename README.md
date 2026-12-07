@@ -11,15 +11,15 @@ project-manager                ──► PR triage: READY / FIX / NEEDS_HUMAN
 
 ## What's here
 ### Agent profiles (`agents/*.md`)
-| Agent | Role | When to use | Skills it loads (`~/skills`) |
+| Agent | Role | When to use | Skills it loads (Matt Pocock's in `~/.claude/skills`, others in `~/skills`) |
 |---|---|---|---|
 | `orchestrator` | plans with you, delegates, runs the test → review → fix loop, commits on a new branch, opens a PR | start a session with `claude --agent orchestrator` in a project (main session only) | none (each specialist loads its own) |
 | `project-manager` | intake: turns a rough idea or an issue into a precise spec, published as a GitHub issue (or `docs/tasks/<slug>.md`); PR triage: reads a PR, its reviews and CI, and decides READY, FIX or NEEDS_HUMAN with a confidence and fix list; never changes code or merges | intake: start a session with `claude --agent project-manager` before handing work to the orchestrator (main session, since it asks questions); triage: on any PR, as a subagent or a session | none |
-| `backend-coder` | Python: ruff, mypy or pyright, pytest, docstrings | subagent for `.py` / backend work | always: verification-before-completion; when fixing bugs: systematic-debugging, diagnosing-bugs |
-| `frontend-coder` | Next.js, React, TypeScript, accessibility | subagent for UI work | always: frontend-design, verification-before-completion; when fixing bugs: systematic-debugging |
-| `coder` | everything else (other languages, config, infra) | subagent | always: verification-before-completion; when fixing bugs: systematic-debugging |
-| `tester` | writes and runs tests, then reports PASS or FAIL | subagent after every coder round | always: test-driven-development, verification-before-completion; for web UI: webapp-testing |
-| `reviewer` | read-only review: APPROVE or CHANGES REQUESTED, merge confidence, findings; comments on the PR if one exists | subagent after the tests pass | always: code-review-checklist |
+| `backend-coder` | Python: ruff, mypy or pyright, pytest, docstrings | subagent for `.py` / backend work | always: verification-before-completion; when fixing bugs: diagnosing-bugs (Matt Pocock) |
+| `frontend-coder` | Next.js, React, TypeScript, accessibility | subagent for UI work | always: frontend-design, verification-before-completion; when fixing bugs: diagnosing-bugs (Matt Pocock) |
+| `coder` | everything else (other languages, config, infra) | subagent | always: verification-before-completion; when fixing bugs: diagnosing-bugs (Matt Pocock) |
+| `tester` | writes and runs tests, then reports PASS or FAIL | subagent after every coder round | always: tdd (Matt Pocock), verification-before-completion; for web UI: webapp-testing |
+| `reviewer` | read-only review: APPROVE or CHANGES REQUESTED, merge confidence, findings; comments on the PR if one exists | subagent after the tests pass | always: code-review (Matt Pocock), then code-review-checklist |
 | `docs-writer` | changelog.md and README (on Haiku) | subagent after the change is approved | none |
 
 Nothing ever merges: the agents push at most their own feature branch and open a PR, and you merge.
