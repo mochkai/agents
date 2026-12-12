@@ -28,6 +28,7 @@
 - Any changes should be made on their own branches and reviewed either by the human or the code review agent before being merged into the main branch.
 - Every change should be accompanied by an update to the project's changelog.md (if it does not have a changelog.md file, create one)
 - If the repo has a GitHub remote, push the branch and open a pull request on GitHub for review (a draft if the review did not pass). Never merge it yourself — the human merges.
+- Merge pull requests with a regular merge commit (`gh pr merge --merge`, or "Create a merge commit" on GitHub), never squash or rebase, unless the project's own instructions say otherwise. This sets how to merge, not who: when the human asks you to merge a PR, use this method.
 
 ## DATABASE SCHEMA CHANGES
 
